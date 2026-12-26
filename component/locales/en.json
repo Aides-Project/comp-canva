@@ -58,7 +58,7 @@
   "help.credits": "Use the root folder. Review your text and selected Brand Kit first. Canva receives this text and the chosen kit ID, with no attachments. Generation may use credits.",
   "help.candidate": "Preview the options in Canva. Note the job and candidate IDs before typing. Enter both from the same row. If interrupted, check Canva and your credits first.",
   "help.continue": "Copy the new design ID to Design review. Check your pages and spelling before export.",
-  "help.save": "Choose one output folder in Area settings. Use a design ID from the current search batch or one created in this session. Choose the page and format, then check availability.",
+  "help.save": "For preview and format checks, allow “Show in Aides”. To save, also allow “Keep a copy in this workspace” for the selected resource and choose an output folder. Enter a current design ID, page and format before checking availability.",
   "help.premium": "Premium elements may need a license. Save one page as a new file, up to 32 MiB. On expiry, check the destination before requesting another export. Never share the download link.",
   "help.widget": "Open Design review on this device. Staged changes are drafts. Check unconfirmed changes in Canva before trying again."
 }

@@ -12,5 +12,6 @@
 
 ### Security
 
+- Require both display and storage permission for the selected resource before saving an export. Preview and format checks still work with display permission alone.
 - Keep live Canva MCP actions unavailable until the host has a reviewed public client, installation and tools.
 - Require individual authorization and confirmation for changes and exports. Keep temporary downloads out of Chat and history.

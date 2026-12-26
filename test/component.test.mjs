@@ -76,3 +76,13 @@ test('All visible page strings have English and Simplified Chinese entries', () 
   assert.match(zh['help.credits'],/额度/)
   assert.match(zh['connector.canva.resourceHint'],/root\/none/)
 })
+
+test('Export explains the separate storage grant without adding it to preview', () => {
+  const en=JSON.parse(read('locales/en.json')), zh=JSON.parse(read('locales/zh-Hans.json'))
+  assert.ok(page('export').layout.some(node=>node.text==='@l10n:help.save'))
+  assert.match(en['help.save'],/Show in Aides.*Keep a copy in this workspace/)
+  assert.match(zh['help.save'],/在 Aides 中展示.*在此工作区长期保存副本/)
+  assert.match(operation('export').description,/display and storage/)
+  assert.equal(action('export','formats').input.directory,undefined)
+  assert.equal(operation('formats').execution.action,'read')
+})
