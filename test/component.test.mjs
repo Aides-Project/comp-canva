@@ -86,3 +86,35 @@ test('Export explains the separate storage grant without adding it to preview', 
   assert.equal(action('export','formats').input.directory,undefined)
   assert.equal(operation('formats').execution.action,'read')
 })
+
+test('With no Canva binding, only the briefing Skill has its dependencies satisfied', () => {
+  const standalone = [...manifest.skills, ...manifest.views, ...manifest.widgets]
+    .filter(entry => !(entry.requires?.length))
+  assert.deepEqual(standalone.map(entry => entry.entry), ['skills/brief/SKILL.md'])
+  assert.deepEqual(standalone[0].optionalRequires ?? [], [])
+  for (const entry of [...manifest.views, ...manifest.widgets]) {
+    assert.deepEqual(entry.requires, ['connector:canva'])
+  }
+  const brief = read(standalone[0].entry)
+  assert.match(brief, /No Canva sign-in is needed/)
+  assert.match(brief, /nothing was sent to Canva and no design was created/)
+  assert.match(brief, /Without approved Canva MCP access, stop after the brief and checklist/)
+  assert.match(brief, /Do not request sign-in or direct the user to a disabled page/)
+})
+
+test('Both languages distinguish the Chat brief from restricted design tools', () => {
+  for (const [language, unavailable] of [['en', /unavailable/], ['zh-Hans', /尚未开放/]]) {
+    const messages = JSON.parse(read('locales/' + language + '.json'))
+    if (language === 'en') {
+      assert.equal(messages['component.name'], manifest.name)
+      assert.equal(messages['component.description'], manifest.description)
+    }
+    assert.match(messages['component.description'], unavailable)
+    assert.ok(messages['help.access'].includes(messages['skill.brief.name']))
+    for (const view of manifest.views) {
+      const layout = page(view.id).layout
+      assert.equal(layout[0].type, 'binding')
+      assert.equal(layout[1].text, '@l10n:help.access')
+    }
+  }
+})

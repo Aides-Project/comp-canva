@@ -1,18 +1,19 @@
 {
   "schemaVersion": 1,
   "id": "canva",
-  "name": "Designs for Canva",
+  "name": "Poster Briefs for Canva",
   "version": "1.0.0",
   "minAidesVersion": "0.8.3",
-  "description": "Draft a poster brief, compare Canva candidates, review edits on a copy and export a page.",
+  "description": "Turn your text into page-by-page poster copy and layout notes in Chat. Canva design tools are unavailable.",
   "license": "MIT",
   "keywords": [
-    "Canva MCP",
-    "poster",
-    "design",
-    "海报",
-    "设计",
-    "导出"
+    "Canva",
+    "poster brief",
+    "copywriting",
+    "layout",
+    "海报简报",
+    "文案",
+    "排版"
   ],
   "skills": [
     {
@@ -26,7 +27,7 @@
       ],
       "examples": [
         "Turn this invitation into a two-page poster brief.",
-        "用这段介绍做两页活动海报。"
+        "用这段介绍做两页活动海报简报。"
       ]
     }
   ],

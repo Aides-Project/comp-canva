@@ -50,6 +50,10 @@
     },
     {
       "type": "text",
+      "text": "@l10n:help.access"
+    },
+    {
+      "type": "text",
       "text": "@l10n:help.save"
     },
     {
