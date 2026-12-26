@@ -1,6 +1,6 @@
 {
-  "component.name": "Canva 设计助手",
-  "component.description": "编写海报简报，选择 Canva 候选方案，在副本上校对改动并导出单页。",
+  "component.name": "Canva 海报简报",
+  "component.description": "在对话中把你提供的文字整理成逐页海报文案和排版建议。Canva 在线设计功能尚未开放。",
   "skill.brief.name": "起草海报简报",
   "connector.canva.name": "Canva MCP",
   "view.designs.name": "校对设计",
@@ -50,7 +50,7 @@
   "error": "请检查网络、Canva MCP 授权及额度。若操作结果未知，先核对 Canva 和回执再决定下一步。",
   "ui.bool.true": "是",
   "ui.bool.false": "否",
-  "help.access": "此版本需要已获准的 Canva MCP 连接。开放后请在账户中登录。简报技能可单独使用。",
+  "help.access": "此页面需要已获准的 Canva MCP 连接。未连接时，可在对话中使用“起草海报简报”技能，无需登录 Canva。",
   "help.pages": "每批检索最多 20 个标题。批次加 1 可继续查找，更改关键词后从 1 重新开始。",
   "help.inspect": "输入前先复制结果编号。填入下方并指定页码，核对版本。可用返回的链接前往 Canva 预览。",
   "help.editing": "原件保持不变。输入本次会话新建或复制的设计编号，重新核对页码，再打开草稿。请在此设备上于 15 分钟内完成。",
@@ -60,5 +60,5 @@
   "help.continue": "将新设计编号复制到“校对设计”。导出前请核对页码及文字。",
   "help.save": "预览和检查格式只需允许“在 Aides 中展示”。另存文件还需为所选资源开启“在此工作区长期保存副本”，并选定输出目录。输入当前设计编号，选定页码和格式后再检查是否可用。",
   "help.premium": "付费素材可能需要许可。一次另存一页，最大 32 MiB。若下载过期，请先检查目标目录再决定是否重新导出。请勿分享下载链接。",
-  "help.widget": "在此设备打开“校对设计”。staged 为未提交的草稿，unconfirmed 需先在 Canva 中核对。"
+  "help.widget": "查看任务状态需要已获准的 Canva MCP 连接。在此设备打开“校对设计”。staged 为未提交的草稿，unconfirmed 需先在 Canva 中核对。"
 }

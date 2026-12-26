@@ -1,6 +1,6 @@
 {
-  "component.name": "Designs for Canva",
-  "component.description": "Draft a poster brief, compare Canva candidates, review edits on a copy and export a page.",
+  "component.name": "Poster Briefs for Canva",
+  "component.description": "Turn your text into page-by-page poster copy and layout notes in Chat. Canva design tools are unavailable.",
   "skill.brief.name": "Write a poster brief",
   "connector.canva.name": "Canva MCP",
   "view.designs.name": "Design review",
@@ -50,7 +50,7 @@
   "error": "Check your connection, approved Canva MCP access and credits. If a change is uncertain, check Canva and the receipt before retrying.",
   "ui.bool.true": "Yes",
   "ui.bool.false": "No",
-  "help.access": "This build needs an approved Canva MCP connection. Use Accounts to sign in when available. The brief Skill works separately.",
+  "help.access": "This page requires approved Canva MCP access. Without it, use “Write a poster brief” in Chat. No Canva sign-in is needed for the Skill.",
   "help.pages": "Search one batch of up to 20 titles. Increase the batch by one for more. Restart at 1 when the title changes.",
   "help.inspect": "Copy a result ID before typing. Enter it below with a page number and check its version. You can open the returned link to preview in Canva.",
   "help.editing": "Originals stay intact. Enter the ID of a design created or copied in this session, check its page again, then open a draft. Finish on this device within 15 minutes.",
@@ -60,5 +60,5 @@
   "help.continue": "Copy the new design ID to Design review. Check your pages and spelling before export.",
   "help.save": "For preview and format checks, allow “Show in Aides”. To save, also allow “Keep a copy in this workspace” for the selected resource and choose an output folder. Enter a current design ID, page and format before checking availability.",
   "help.premium": "Premium elements may need a license. Save one page as a new file, up to 32 MiB. On expiry, check the destination before requesting another export. Never share the download link.",
-  "help.widget": "Open Design review on this device. Staged changes are drafts. Check unconfirmed changes in Canva before trying again."
+  "help.widget": "Task status requires approved Canva MCP access. Open Design review on this device. Staged changes are drafts. Check unconfirmed changes in Canva before trying again."
 }
