@@ -1,0 +1,112 @@
+{
+  "search": {
+    "items": [
+      {
+        "id": "D1234567890",
+        "title": "Spring",
+        "more": false
+      }
+    ],
+    "summary": [
+      {
+        "matches": 1,
+        "batch": 1,
+        "more": false
+      }
+    ]
+  },
+  "inspect": {
+    "id": "D1234567890",
+    "page": 1,
+    "version": "42",
+    "title": "Spring",
+    "pages": 2,
+    "link": "https://www.canva.com/d/example"
+  },
+  "generate": {
+    "items": [
+      {
+        "job": "job1",
+        "candidate": "pick2",
+        "link": "https://www.canva.com/d/display"
+      }
+    ]
+  },
+  "create": {
+    "id": "D1234567890",
+    "page": 1,
+    "version": "42",
+    "title": "Spring",
+    "pages": 2,
+    "link": "https://www.canva.com/d/example"
+  },
+  "copy": {
+    "id": "D1234567890",
+    "page": 1,
+    "version": "42",
+    "title": "Spring",
+    "pages": 2,
+    "link": "https://www.canva.com/d/example"
+  },
+  "start": {
+    "items": [
+      {
+        "page": 1,
+        "text": "Old"
+      }
+    ],
+    "editable": true
+  },
+  "stage": {
+    "id": "D1234567890",
+    "page": 1,
+    "before": "Old",
+    "after": "New",
+    "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "commit": {
+    "id": "D1234567890",
+    "page": 1,
+    "version": "42",
+    "title": "Spring",
+    "pages": 2,
+    "link": "https://www.canva.com/d/example"
+  },
+  "cancel": {
+    "id": "D1234567890",
+    "page": 1,
+    "cancelled": true
+  },
+  "formats": {
+    "id": "D1234567890",
+    "page": 1,
+    "version": "42",
+    "png": true,
+    "pdf": false
+  },
+  "export": {
+    "receipt": "ok",
+    "items": [
+      {
+        "index": 0,
+        "name": "Canva-D1234567890-p1.png",
+        "status": "ok",
+        "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  "list": {
+    "items": [],
+    "offset": 0,
+    "more": false,
+    "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "status": {
+    "items": [
+      {
+        "status": "staged",
+        "expires": "2026-12-15T10:24:00Z"
+      }
+    ]
+  }
+}

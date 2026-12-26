@@ -2,10 +2,77 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
+import connector from '../component/connector/canva.json' with {type:'json'}
 
-test('Starter keeps supplied facts and asks for missing input', () => {
-  assert.equal(manifest.id, 'canva')
-  const skill=readFileSync(new URL('../component/skills/example/SKILL.md',import.meta.url),'utf8')
-  assert.match(skill, /names and numbers intact/)
-  assert.match(skill, /missing, ask/)
+const read = path => readFileSync(new URL('../component/' + path, import.meta.url), 'utf8')
+const page = id => JSON.parse(read([...manifest.views,...manifest.widgets].find(x=>x.id===id).entry))
+const operation = id => connector.operations.find(op=>op.id===id)
+const action = (view,id) => page(view).actions.find(a=>a.id===id)
+
+test('Only user actions can issue Canva requests. Widget reads the host session status.', () => {
+  assert.equal(manifest.id,'canva')
+  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.deepEqual(connector.connections,[{id:'canva',origin:'https://api.canva.com'}])
+  assert.deepEqual(connector.resources,[{id:'service',type:'directory'}])
+  for (const id of ['designs','brief','export','recent']) {
+    const ui=page(id)
+    assert.equal(ui.presentationVersion,4)
+    assert.equal(ui.refresh,undefined)
+    assert.deepEqual(ui.dataSources.map(s=>s.operation),id==='recent'?['status']:id==='export'?['list']:[])
+    assert.ok(ui.actions.every(a=>a.operation===a.id))
+    assert.doesNotMatch(JSON.stringify(ui),/\$result\.link|https?:|reference|download_url|transaction_id|asset_id/)
+  }
+  assert.equal(page('recent').target,'designs')
+  assert.deepEqual(page('recent').actions,[])
+  assert.deepEqual(operation('status').availability,['widget'])
+})
+
+test('Closed host routes reject scripts, raw endpoints, arbitrary files and model callers', () => {
+  const expected={search:'read',inspect:'read',generate:'create',create:'create',copy:'create',
+    start:'update',stage:'update',commit:'update',cancel:'update',formats:'read',export:'create',status:'read'}
+  assert.equal(connector.operations.length,13)
+  for(const op of connector.operations){
+    const local=op.id==='list'
+    assert.equal(op.execution.adapter,'host')
+    assert.equal(op.execution.capability,local?'file':'service')
+    assert.equal(op.execution.action,local?'list':expected[op.id])
+    assert.deepEqual(op.execution.profile,local?undefined:{id:'canva'})
+    assert.equal(op.connection,local?undefined:'canva')
+    assert.deepEqual(op.effects,local?['read']:[expected[op.id],'outbound'])
+    assert.deepEqual(op.availability,op.id==='status'?['widget']:['view'])
+    for(const shape of [op.input,op.output])assert.equal(shape.additionalProperties,false)
+    assert.doesNotMatch(JSON.stringify(op.input),/"(token|path|url|headers|secret|key|method|tool|transaction_id)"/)
+  }
+})
+
+test('Approval uses the selected candidate, exact observed version and reviewed page diff', () => {
+  assert.deepEqual(action('brief','create').input,{job:'$state.job',candidate:'$state.candidate'})
+  assert.deepEqual(action('designs','copy').input,{id:'$result.id',version:'$result.version'})
+  const commit=action('designs','commit')
+  for(const key of ['before','after','id','page','review'])assert.equal(commit.input[key],'$result.'+key)
+  assert.equal(action('designs','start').input.version,'$result.version')
+  assert.deepEqual(operation('export').input.properties.format.enum,['png','pdf'])
+  assert.equal(action('export','export').input.directory,'$data.list.directory')
+  assert.equal(action('export','export').input.version,'$result.version')
+  assert.doesNotMatch(JSON.stringify(operation('export').output),/url|link|token|ticket/i)
+})
+
+test('Brief Skill works without service access and preserves a separate WordPress decision', () => {
+  const skill=manifest.skills[0]
+  assert.equal(skill.requires,undefined)
+  const text=read(skill.entry)
+  for(const phrase of ['generation credits','Never retrieve Canva content','WordPress','Public publishing','用这段介绍做两页活动海报'])assert.ok(text.includes(phrase))
+})
+
+test('All visible page strings have English and Simplified Chinese entries', () => {
+  const en=JSON.parse(read('locales/en.json')), zh=JSON.parse(read('locales/zh-Hans.json'))
+  assert.deepEqual(Object.keys(en).sort(),Object.keys(zh).sort())
+  for(const {entry} of [...manifest.views,...manifest.widgets]){
+    for(const [,key] of read(entry).matchAll(/@l10n:([.a-zA-Z]+)/g)){
+      assert.ok(zh[key] && en[key],key)
+    }
+  }
+  assert.match(en['help.credits'],/credits/)
+  assert.match(zh['help.credits'],/额度/)
+  assert.match(zh['connector.canva.resourceHint'],/root\/none/)
 })

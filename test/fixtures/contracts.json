@@ -1,0 +1,599 @@
+[
+  {
+    "connector": "canva",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Spring",
+      "batch": 1
+    },
+    "output": {
+      "items": [
+        {
+          "id": "D1234567890",
+          "title": "Spring",
+          "more": false
+        }
+      ],
+      "summary": [
+        {
+          "matches": 1,
+          "batch": 1,
+          "more": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "query": "Spring",
+      "batch": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Spring",
+      "batch": 1,
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1
+    },
+    "output": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "title": "Spring",
+      "pages": 2,
+      "link": "https://www.canva.com/d/example"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "id": "D1234567890",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "generate",
+    "caller": "view",
+    "input": {
+      "brief": "Two-page poster"
+    },
+    "output": {
+      "items": [
+        {
+          "job": "job1",
+          "candidate": "pick2",
+          "link": "https://www.canva.com/d/display"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "generate",
+    "caller": "agent",
+    "input": {
+      "brief": "Two-page poster"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "generate",
+    "caller": "view",
+    "input": {
+      "brief": "Two-page poster",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "job": "job1",
+      "candidate": "pick2"
+    },
+    "output": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "title": "Spring",
+      "pages": 2,
+      "link": "https://www.canva.com/d/example"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "job": "job1",
+      "candidate": "pick2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "job": "job1",
+      "candidate": "pick2",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "id": "D0000000001",
+      "version": "40"
+    },
+    "output": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "title": "Spring",
+      "pages": 2,
+      "link": "https://www.canva.com/d/example"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "copy",
+    "caller": "agent",
+    "input": {
+      "id": "D0000000001",
+      "version": "40"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "id": "D0000000001",
+      "version": "40",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "start",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42"
+    },
+    "output": {
+      "items": [
+        {
+          "page": 1,
+          "text": "Old"
+        }
+      ],
+      "editable": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "start",
+    "caller": "agent",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "start",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "stage",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New"
+    },
+    "output": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "stage",
+    "caller": "agent",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "stage",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "title": "Spring",
+      "pages": 2,
+      "link": "https://www.canva.com/d/example"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New",
+      "review": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "cancel",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1
+    },
+    "output": {
+      "id": "D1234567890",
+      "page": 1,
+      "cancelled": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "cancel",
+    "caller": "agent",
+    "input": {
+      "id": "D1234567890",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "cancel",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "formats",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1
+    },
+    "output": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "png": true,
+      "pdf": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "formats",
+    "caller": "agent",
+    "input": {
+      "id": "D1234567890",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "formats",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "format": "png",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "ok",
+      "items": [
+        {
+          "index": 0,
+          "name": "Canva-D1234567890-p1.png",
+          "status": "ok",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "export",
+    "caller": "agent",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "format": "png",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "format": "png",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 1,
+      "offset": 0
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "limit": 1,
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 1,
+      "offset": 0,
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "status",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "items": [
+        {
+          "status": "staged",
+          "expires": "2026-12-15T10:24:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "canva",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "status",
+    "caller": "widget",
+    "input": {
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "version": "42",
+      "format": "zip",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 0,
+      "version": "42",
+      "format": "png",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "id": "D1234567890",
+      "page": 1,
+      "before": "Old",
+      "after": "New",
+      "review": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "inspect",
+    "caller": "view",
+    "input": {
+      "id": "?",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "generate",
+    "caller": "view",
+    "input": {
+      "brief": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "canva",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "job": "job1",
+      "candidate": ""
+    },
+    "expect": "deny"
+  }
+]

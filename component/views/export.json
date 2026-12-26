@@ -1,0 +1,150 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.export.name",
+  "accessibility": "@l10n:view.export.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "id": "",
+    "page": 1,
+    "format": "png"
+  },
+  "dataSources": [
+    {
+      "id": "list",
+      "operation": "list",
+      "name": "@l10n:op.list",
+      "input": {
+        "limit": 1,
+        "offset": 0
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "formats",
+      "operation": "formats",
+      "name": "@l10n:op.formats",
+      "input": {
+        "id": "$state.id",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "export",
+      "operation": "export",
+      "name": "@l10n:op.export",
+      "input": {
+        "id": "$state.id",
+        "page": "$state.page",
+        "format": "$state.format",
+        "version": "$result.version",
+        "directory": "$data.list.directory"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.save"
+    },
+    {
+      "type": "input",
+      "id": "id",
+      "title": "@l10n:field.id"
+    },
+    {
+      "type": "number",
+      "id": "page",
+      "title": "@l10n:field.page",
+      "integer": true
+    },
+    {
+      "type": "segmented",
+      "id": "format",
+      "title": "@l10n:field.format",
+      "options": [
+        "png",
+        "pdf"
+      ],
+      "optionLabels": [
+        "@l10n:field.png",
+        "@l10n:field.pdf"
+      ]
+    },
+    {
+      "type": "button",
+      "action": "formats",
+      "title": "@l10n:op.formats"
+    },
+    {
+      "type": "result",
+      "action": "formats",
+      "fields": [
+        "id",
+        "page",
+        "png",
+        "pdf",
+        "version"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "png": {
+          "label": "@l10n:field.png"
+        },
+        "pdf": {
+          "label": "@l10n:field.pdf"
+        },
+        "version": {
+          "label": "@l10n:field.version"
+        }
+      },
+      "title": "@l10n:op.formats"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.premium"
+    },
+    {
+      "type": "button",
+      "action": "export",
+      "title": "@l10n:op.export"
+    },
+    {
+      "type": "result",
+      "action": "export",
+      "fields": [
+        "name",
+        "status",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "digest": {
+          "label": "@l10n:field.digest"
+        }
+      },
+      "title": "@l10n:op.export",
+      "itemsKey": "items"
+    },
+    {
+      "type": "navigation",
+      "target": "designs",
+      "title": "@l10n:view.designs.name"
+    }
+  ]
+}

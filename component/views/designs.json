@@ -1,0 +1,403 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.designs.name",
+  "accessibility": "@l10n:view.designs.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "query": "",
+    "batch": 1,
+    "id": "",
+    "page": 1,
+    "before": "",
+    "after": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "search",
+      "operation": "search",
+      "name": "@l10n:op.search",
+      "input": {
+        "query": "$state.query",
+        "batch": "$state.batch"
+      }
+    },
+    {
+      "id": "inspect",
+      "operation": "inspect",
+      "name": "@l10n:op.inspect",
+      "input": {
+        "id": "$state.id",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "copy",
+      "operation": "copy",
+      "name": "@l10n:op.copy",
+      "input": {
+        "id": "$result.id",
+        "version": "$result.version"
+      }
+    },
+    {
+      "id": "start",
+      "operation": "start",
+      "name": "@l10n:op.start",
+      "input": {
+        "id": "$state.id",
+        "page": "$state.page",
+        "version": "$result.version"
+      }
+    },
+    {
+      "id": "stage",
+      "operation": "stage",
+      "name": "@l10n:op.stage",
+      "input": {
+        "id": "$state.id",
+        "page": "$state.page",
+        "before": "$state.before",
+        "after": "$state.after"
+      }
+    },
+    {
+      "id": "commit",
+      "operation": "commit",
+      "name": "@l10n:op.commit",
+      "input": {
+        "id": "$result.id",
+        "page": "$result.page",
+        "before": "$result.before",
+        "after": "$result.after",
+        "review": "$result.review"
+      }
+    },
+    {
+      "id": "cancel",
+      "operation": "cancel",
+      "name": "@l10n:op.cancel",
+      "input": {
+        "id": "$state.id",
+        "page": "$state.page"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.access"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "brief",
+          "title": "@l10n:view.brief.name"
+        },
+        {
+          "type": "navigation",
+          "target": "export",
+          "title": "@l10n:view.export.name"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.pages"
+    },
+    {
+      "type": "input",
+      "id": "query",
+      "title": "@l10n:field.query"
+    },
+    {
+      "type": "number",
+      "id": "batch",
+      "title": "@l10n:field.batch",
+      "integer": true
+    },
+    {
+      "type": "button",
+      "action": "search",
+      "title": "@l10n:op.search"
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "fields": [
+        "batch",
+        "matches",
+        "more"
+      ],
+      "columns": {
+        "batch": {
+          "label": "@l10n:field.batch"
+        },
+        "matches": {
+          "label": "@l10n:field.matches"
+        },
+        "more": {
+          "label": "@l10n:field.more"
+        }
+      },
+      "title": "@l10n:op.search",
+      "itemsKey": "summary"
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "fields": [
+        "title",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        }
+      },
+      "title": "@l10n:op.search",
+      "itemsKey": "items"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.inspect"
+    },
+    {
+      "type": "input",
+      "id": "id",
+      "title": "@l10n:field.id"
+    },
+    {
+      "type": "number",
+      "id": "page",
+      "title": "@l10n:field.page",
+      "integer": true
+    },
+    {
+      "type": "button",
+      "action": "inspect",
+      "title": "@l10n:op.inspect"
+    },
+    {
+      "type": "result",
+      "action": "inspect",
+      "fields": [
+        "id",
+        "title",
+        "page",
+        "pages",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "pages": {
+          "label": "@l10n:field.pages"
+        },
+        "version": {
+          "label": "@l10n:field.version"
+        },
+        "link": {
+          "label": "@l10n:field.link"
+        }
+      },
+      "title": "@l10n:op.inspect"
+    },
+    {
+      "type": "button",
+      "action": "copy",
+      "title": "@l10n:op.copy"
+    },
+    {
+      "type": "result",
+      "action": "copy",
+      "fields": [
+        "id",
+        "title",
+        "page",
+        "pages",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "pages": {
+          "label": "@l10n:field.pages"
+        },
+        "version": {
+          "label": "@l10n:field.version"
+        },
+        "link": {
+          "label": "@l10n:field.link"
+        }
+      },
+      "title": "@l10n:op.copy"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.editing"
+    },
+    {
+      "type": "button",
+      "action": "start",
+      "title": "@l10n:op.start"
+    },
+    {
+      "type": "result",
+      "action": "start",
+      "fields": [
+        "page",
+        "text"
+      ],
+      "columns": {
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "text": {
+          "label": "@l10n:field.text"
+        }
+      },
+      "title": "@l10n:op.start",
+      "itemsKey": "items"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.stage"
+    },
+    {
+      "type": "multiline",
+      "id": "before",
+      "title": "@l10n:field.before"
+    },
+    {
+      "type": "multiline",
+      "id": "after",
+      "title": "@l10n:field.after"
+    },
+    {
+      "type": "button",
+      "action": "stage",
+      "title": "@l10n:op.stage"
+    },
+    {
+      "type": "result",
+      "action": "stage",
+      "fields": [
+        "id",
+        "page",
+        "before",
+        "after"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "before": {
+          "label": "@l10n:field.before"
+        },
+        "after": {
+          "label": "@l10n:field.after"
+        }
+      },
+      "title": "@l10n:op.stage"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "action": "cancel",
+          "title": "@l10n:op.cancel"
+        },
+        {
+          "type": "button",
+          "action": "commit",
+          "title": "@l10n:op.commit"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "cancel",
+      "fields": [
+        "id",
+        "page",
+        "cancelled"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "cancelled": {
+          "label": "@l10n:field.cancelled"
+        }
+      },
+      "title": "@l10n:op.cancel"
+    },
+    {
+      "type": "result",
+      "action": "commit",
+      "fields": [
+        "id",
+        "title",
+        "page",
+        "pages",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "pages": {
+          "label": "@l10n:field.pages"
+        },
+        "version": {
+          "label": "@l10n:field.version"
+        },
+        "link": {
+          "label": "@l10n:field.link"
+        }
+      },
+      "title": "@l10n:op.commit"
+    }
+  ]
+}
