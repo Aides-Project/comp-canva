@@ -1,16 +1,76 @@
 {
   "schemaVersion": 1,
   "id": "canva",
-  "name": "canva",
+  "name": "Designs for Canva",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Find Canva designs and prepare previews and exports.",
+  "minAidesVersion": "0.8.3",
+  "description": "Draft a poster brief, compare Canva candidates, review edits on a copy and export a page.",
   "license": "MIT",
+  "keywords": [
+    "Canva MCP",
+    "poster",
+    "design",
+    "海报",
+    "设计",
+    "导出"
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "brief",
+      "name": "Write a poster brief",
+      "entry": "skills/brief/SKILL.md",
+      "aliases": [
+        "两页活动海报",
+        "起草海报简报",
+        "Poster brief"
+      ],
+      "examples": [
+        "Turn this invitation into a two-page poster brief.",
+        "用这段介绍做两页活动海报。"
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "canva",
+      "name": "Canva MCP",
+      "entry": "connector/canva.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "designs",
+      "name": "Design review",
+      "entry": "views/designs.json",
+      "requires": [
+        "connector:canva"
+      ]
+    },
+    {
+      "id": "brief",
+      "name": "Poster brief",
+      "entry": "views/brief.json",
+      "requires": [
+        "connector:canva"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "Export one page",
+      "entry": "views/export.json",
+      "requires": [
+        "connector:canva"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "recent",
+      "name": "Latest design task",
+      "entry": "widgets/recent.json",
+      "requires": [
+        "connector:canva"
+      ]
     }
   ]
 }

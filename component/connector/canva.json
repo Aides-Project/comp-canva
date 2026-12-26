@@ -1,0 +1,1235 @@
+{
+  "connections": [
+    {
+      "id": "canva",
+      "origin": "https://api.canva.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "service",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Find designs",
+      "aliases": [
+        "查找设计"
+      ],
+      "description": "Find matching titles in one requested folder page. Continue manually.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "batch": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          }
+        },
+        "required": [
+          "query",
+          "batch"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 11,
+                  "maxLength": 11
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "more"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "matches": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 20
+                },
+                "batch": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "matches",
+                "batch",
+                "more"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "inspect",
+      "name": "Check page and version",
+      "aliases": [
+        "核对页码和版本"
+      ],
+      "description": "Verify owner, team, page and current edit link.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "id",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "title",
+          "pages",
+          "version",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "copy",
+      "name": "Make a working copy",
+      "aliases": [
+        "制作编辑副本"
+      ],
+      "description": "Copy the inspected design to your Canva account. Keep the original unchanged.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "title",
+          "pages",
+          "version",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "generate",
+      "name": "Generate candidates · may use credits",
+      "aliases": [
+        "生成候选方案 · 可能消耗额度"
+      ],
+      "description": "Send only this text and any approved Brand Kit reference to Canva. Credits may apply.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "brief": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000
+          }
+        },
+        "required": [
+          "brief"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "job": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "candidate": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 450
+                }
+              },
+              "required": [
+                "job",
+                "candidate",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create selected design",
+      "aliases": [
+        "创建所选设计"
+      ],
+      "description": "Create a Canva design from one candidate of this job. Check the new ID.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "job": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "candidate": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "job",
+          "candidate"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "title",
+          "pages",
+          "version",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "start",
+      "name": "Open a draft on this copy",
+      "aliases": [
+        "在副本上打开草稿"
+      ],
+      "description": "Start an editing transaction on the inspected new design. Show unique text on the selected page.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "page": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "page",
+                "text"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 24
+          },
+          "editable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "editable"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "stage",
+      "name": "Preview replacement",
+      "aliases": [
+        "预览文字替换"
+      ],
+      "description": "Replace one exact text run in the open transaction. No commit yet.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "before": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "before": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "review": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "before",
+          "after",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "commit",
+      "name": "Save reviewed change",
+      "aliases": [
+        "确认并保存改动"
+      ],
+      "description": "Commit the reviewed change to the working copy and reopen it for verification.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "before": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "after": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "review": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "before",
+          "after",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "link": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 450
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "title",
+          "pages",
+          "version",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "cancel",
+      "name": "Discard draft",
+      "aliases": [
+        "放弃草稿"
+      ],
+      "description": "Discard the open transaction. Uncommitted edits cannot be recovered.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "id",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "cancelled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "cancelled"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "formats",
+      "name": "Check available formats",
+      "aliases": [
+        "检查可用格式"
+      ],
+      "description": "Check the formats for this specific page and design version.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "id",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "png": {
+            "type": "boolean"
+          },
+          "pdf": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "version",
+          "png",
+          "pdf"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "export",
+      "name": "Save a new file",
+      "aliases": [
+        "另存新文件"
+      ],
+      "description": "Export one page to the approved folder. A premium element may require a license. Never overwrite.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 11,
+            "maxLength": 11
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "pdf"
+            ]
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "page",
+          "version",
+          "format",
+          "directory"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string"
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "status",
+      "name": "Latest session status",
+      "aliases": [
+        "当前会话最近状态"
+      ],
+      "description": "Read the status held in memory on this device. No Canva requests.",
+      "connection": "canva",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 30
+                },
+                "expires": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                }
+              },
+              "required": [
+                "status",
+                "expires"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "canva"
+        }
+      }
+    },
+    {
+      "id": "list",
+      "name": "Resolve output folder",
+      "aliases": [
+        "确认输出目录"
+      ],
+      "description": "Use the output directory selected for this binding.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external",
+                    "managed",
+                    "staged",
+                    "directory"
+                  ]
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "handle",
+                "name",
+                "size",
+                "mediaType",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list"
+      }
+    }
+  ]
+}

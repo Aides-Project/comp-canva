@@ -1,0 +1,145 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.brief.name",
+  "accessibility": "@l10n:view.brief.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "brief": "",
+    "job": "",
+    "candidate": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "generate",
+      "operation": "generate",
+      "name": "@l10n:op.generate",
+      "input": {
+        "brief": "$state.brief"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:op.create",
+      "input": {
+        "job": "$state.job",
+        "candidate": "$state.candidate"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.credits"
+    },
+    {
+      "type": "multiline",
+      "id": "brief",
+      "title": "@l10n:field.brief"
+    },
+    {
+      "type": "button",
+      "action": "generate",
+      "title": "@l10n:op.generate"
+    },
+    {
+      "type": "result",
+      "action": "generate",
+      "fields": [
+        "job",
+        "candidate",
+        "link"
+      ],
+      "columns": {
+        "job": {
+          "label": "@l10n:field.job"
+        },
+        "candidate": {
+          "label": "@l10n:field.candidate"
+        },
+        "link": {
+          "label": "@l10n:field.link"
+        }
+      },
+      "title": "@l10n:op.generate",
+      "itemsKey": "items"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.candidate"
+    },
+    {
+      "type": "input",
+      "id": "job",
+      "title": "@l10n:field.job"
+    },
+    {
+      "type": "input",
+      "id": "candidate",
+      "title": "@l10n:field.candidate"
+    },
+    {
+      "type": "button",
+      "action": "create",
+      "title": "@l10n:op.create"
+    },
+    {
+      "type": "result",
+      "action": "create",
+      "fields": [
+        "id",
+        "title",
+        "page",
+        "pages",
+        "version",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "page": {
+          "label": "@l10n:field.page"
+        },
+        "pages": {
+          "label": "@l10n:field.pages"
+        },
+        "version": {
+          "label": "@l10n:field.version"
+        },
+        "link": {
+          "label": "@l10n:field.link"
+        }
+      },
+      "title": "@l10n:op.create"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.continue"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "navigation",
+          "target": "designs",
+          "title": "@l10n:view.designs.name"
+        },
+        {
+          "type": "navigation",
+          "target": "export",
+          "title": "@l10n:view.export.name"
+        }
+      ]
+    }
+  ]
+}
