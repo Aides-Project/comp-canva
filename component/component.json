@@ -1,12 +1,77 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "canva",
+  "name": "Poster Briefs for Canva",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.3",
+  "description": "Turn your text into page-by-page poster copy and layout notes in Chat. Canva design tools are unavailable.",
   "license": "MIT",
+  "keywords": [
+    "Canva",
+    "poster brief",
+    "copywriting",
+    "layout",
+    "海报简报",
+    "文案",
+    "排版"
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "brief",
+      "name": "Write a poster brief",
+      "entry": "skills/brief/SKILL.md",
+      "aliases": [
+        "两页活动海报",
+        "起草海报简报",
+        "Poster brief"
+      ],
+      "examples": [
+        "Turn this invitation into a two-page poster brief.",
+        "用这段介绍做两页活动海报简报。"
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "canva",
+      "name": "Canva MCP",
+      "entry": "connector/canva.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "designs",
+      "name": "Design review",
+      "entry": "views/designs.json",
+      "requires": [
+        "connector:canva"
+      ]
+    },
+    {
+      "id": "brief",
+      "name": "Poster brief",
+      "entry": "views/brief.json",
+      "requires": [
+        "connector:canva"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "Export one page",
+      "entry": "views/export.json",
+      "requires": [
+        "connector:canva"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "recent",
+      "name": "Latest design task",
+      "entry": "widgets/recent.json",
+      "requires": [
+        "connector:canva"
+      ]
+    }
   ]
 }

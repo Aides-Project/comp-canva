@@ -1,0 +1,43 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.recent.name",
+  "accessibility": "@l10n:widget.recent.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "status",
+      "operation": "status",
+      "name": "@l10n:op.status",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "list",
+      "title": "@l10n:op.status",
+      "source": "status",
+      "fields": [
+        "status",
+        "expires"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "expires": {
+          "label": "@l10n:field.expires",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.widget"
+    }
+  ],
+  "target": "designs"
+}
