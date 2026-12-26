@@ -942,7 +942,7 @@
       "aliases": [
         "另存新文件"
       ],
-      "description": "Export one page to the approved folder. A premium element may require a license. Never overwrite.",
+      "description": "Export one page to the approved folder with display and storage permission. A premium element may require a license. Never overwrite.",
       "connection": "canva",
       "resources": [
         "service"
