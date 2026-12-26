@@ -6,12 +6,9 @@
 
 ### Added
 
-- Prepare a poster brief in Chat and compare Canva candidates in a bilingual native view.
-- Find designs within one folder, work on a copy, review a single text replacement and save or discard the draft.
-- Check the latest session state and export a selected page as PNG or PDF to an approved output folder.
+- Draft a poster brief in Chat from your own text without connecting to Canva. Check the copy for each page, layout, reading order and details to verify.
 
 ### Security
 
-- Require both display and storage permission for the selected resource before saving an export. Preview and format checks still work with display permission alone.
-- Keep live Canva MCP actions unavailable until the host has a reviewed public client, installation and tools.
-- Require individual authorization and confirmation for changes and exports. Keep temporary downloads out of Chat and history.
+- Share only text the selected model may process. The Skill cannot create designs or spend Canva credits.
+- Sign-in, installation identity and tools await review. Design search, generation, editing, export and the task widget remain unavailable.
