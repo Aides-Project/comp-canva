@@ -60,5 +60,9 @@
   "help.continue": "Copy the new design ID to Design review. Check your pages and spelling before export.",
   "help.save": "For preview and format checks, allow “Show in Aides”. To save, also allow “Keep a copy in this workspace” for the selected resource and choose an output folder. Enter a current design ID, page and format before checking availability.",
   "help.premium": "Premium elements may need a license. Save one page as a new file, up to 32 MiB. On expiry, check the destination before requesting another export. Never share the download link.",
-  "help.widget": "Task status requires approved Canva MCP access. Open Design review on this device. Staged changes are drafts. Check unconfirmed changes in Canva before trying again."
+  "help.widget": "Task status requires approved Canva MCP access. Open Design review on this device. Staged changes are drafts. Check unconfirmed changes in Canva before trying again.",
+  "widget.recent.sample.status.title": "Text edit",
+  "widget.recent.sample.status.value": "Unsaved draft",
+  "widget.recent.sample.expires.title": "Session ends",
+  "widget.recent.sample.expires.value": "10:24"
 }

@@ -12,6 +12,8 @@ Draft a poster brief in Chat using your own text. No Canva connection is needed.
 
 Get editable copy for each page, a suggested layout and reading order, and a checklist of facts and assumptions to verify. The Skill writes text in English or Simplified Chinese. It cannot create a design or spend Canva credits.
 
+In **Edit widgets**, the **Latest design task** preview uses a fictional draft. The small size shows its save status. Medium (the default) and large also show when the session ends. Previewing never reads a session or contacts Canva.
+
 ### Service features pending approval
 
 - Search titles in one selected folder, 20 at a time. Open the returned Canva link to inspect the page and check the owner, design ID, page count and version before editing.
@@ -59,7 +61,9 @@ For the brief, share only text you have permission to give the selected model. T
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Test with synthetic data only. No service registration, credential or publishing action is needed.
+For unreleased source, use a matching development checkout that supports the connectors directory and widget presentation v1.
+
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout. For the original 1.0.0 release use the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from the same revision. Test with synthetic data only. No service registration, credential or publishing action is needed.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" validate component

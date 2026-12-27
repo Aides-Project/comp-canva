@@ -39,5 +39,32 @@
       "text": "@l10n:help.widget"
     }
   ],
-  "target": "designs"
+  "target": "designs",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.recent.sample.status.title",
+          "value": "@l10n:widget.recent.sample.status.value"
+        },
+        {
+          "title": "@l10n:widget.recent.sample.expires.title",
+          "value": "@l10n:widget.recent.sample.expires.value"
+        }
+      ]
+    }
+  }
 }

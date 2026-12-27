@@ -12,6 +12,8 @@
 
 获取可编辑的分页面文案、版式与阅读顺序建议，以及待核实的事实和假设清单。技能支持英文与简体中文，只生成文字，不会创建设计或消耗 Canva 额度。
 
+在“编辑小组件”中，“最近设计任务”使用虚构草稿预览。小号显示保存状态，默认的中号和大号还会显示会话结束时间。预览不会读取真实会话或连接 Canva。
+
 ### 获批后可用的服务功能
 
 - 在指定文件夹按标题逐批搜索，每批最多 20 条。通过 Canva 返回的链接预览，核对设计编号、页数和版本。宿主会检查所属团队和作者。
@@ -59,7 +61,9 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行校验、测试、打包和摘要复核。只使用合成数据。用 test/fixtures/preview.json 在隔离环境检查所有页面及小组件的正常、空、出错和拒绝状态，再测试安装、授权、撤权、更新失败与卸载。包中仅包含 component/。获准测试前参阅[官方核验指南](https://www.canva.dev/docs/apps/mcp/verify-app/)。
+验证未发布源码时，请使用支持 connectors 目录与小组件展示协议 v1 的配套开发版工具。
+
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为配套工具中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。复验原 1.0.0 发行包时使用[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)。按[英文开发步骤](README.md#development)执行校验、测试、打包和摘要复核。只使用合成数据。用 test/fixtures/preview.json 在隔离环境检查所有页面及小组件的正常、空、出错和拒绝状态，再测试安装、授权、撤权、更新失败与卸载。包中仅包含 component/。获准测试前参阅[官方核验指南](https://www.canva.dev/docs/apps/mcp/verify-app/)。
 
 ## 贡献 {#contributing}
 

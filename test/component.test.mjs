@@ -118,3 +118,22 @@ test('Both languages distinguish the Chat brief from restricted design tools', (
     }
   }
 })
+
+test('Latest design task previews one unsaved edit and its session expiry in both languages', () => {
+  const {size, widgetPresentation, layout} = page('recent')
+  assert.equal(size, 'medium')
+  assert.equal(widgetPresentation.version, 1)
+  assert.deepEqual(widgetPresentation.variants, {
+    small: {maxRows: 1}, medium: {maxRows: 3}, large: {maxRows: 6}
+  })
+  assert.deepEqual(layout[0].fields, ['status', 'expires'])
+  const {rows} = widgetPresentation.sample
+  assert.equal(rows.length, 2)
+  for (const key of rows.flatMap(row => [row.title, row.value])) {
+    assert.match(key, /^@l10n:widget\.recent\.sample\.(status|expires)\.(title|value)$/)
+  }
+  for (const [language, status] of [['en', 'Unsaved draft'], ['zh-Hans', '草稿未保存']]) {
+    const messages = JSON.parse(read('locales/' + language + '.json'))
+    assert.deepEqual(rows.map(row => messages[row.value.slice('@l10n:'.length)]), [status, '10:24'])
+  }
+})

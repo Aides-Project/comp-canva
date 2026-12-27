@@ -60,5 +60,9 @@
   "help.continue": "将新设计编号复制到“校对设计”。导出前请核对页码及文字。",
   "help.save": "预览和检查格式只需允许“在 Aides 中展示”。另存文件还需为所选资源开启“在此工作区长期保存副本”，并选定输出目录。输入当前设计编号，选定页码和格式后再检查是否可用。",
   "help.premium": "付费素材可能需要许可。一次另存一页，最大 32 MiB。若下载过期，请先检查目标目录再决定是否重新导出。请勿分享下载链接。",
-  "help.widget": "查看任务状态需要已获准的 Canva MCP 连接。在此设备打开“校对设计”。staged 为未提交的草稿，unconfirmed 需先在 Canva 中核对。"
+  "help.widget": "查看任务状态需要已获准的 Canva MCP 连接。在此设备打开“校对设计”。staged 为未提交的草稿，unconfirmed 需先在 Canva 中核对。",
+  "widget.recent.sample.status.title": "文字修改",
+  "widget.recent.sample.status.value": "草稿未保存",
+  "widget.recent.sample.expires.title": "会话结束",
+  "widget.recent.sample.expires.value": "10:24"
 }

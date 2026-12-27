@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview **Latest design task** in three sizes with a sample draft and session time. Live task status still requires approved access.
+
+### Upgrade
+
+- Use Aides 0.8.6 or later for this update. Existing permissions stay unchanged.
+
 ## 1.0.0
 
 ### Added
