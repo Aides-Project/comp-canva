@@ -3,7 +3,7 @@
   "id": "canva",
   "name": "Poster Briefs for Canva",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Turn your text into page-by-page poster copy and layout notes in Chat. Canva design tools are unavailable.",
   "license": "MIT",
   "keywords": [
@@ -35,7 +35,7 @@
     {
       "id": "canva",
       "name": "Canva MCP",
-      "entry": "connector/canva.json"
+      "entry": "connectors/canva.json"
     }
   ],
   "views": [

@@ -42,7 +42,7 @@ To use the result in WordPress, select your own exported file. Review the destin
 
 ## Requirements
 
-Use Aides 0.8.3 or later with native presentation 4, host service and file v1, ecosystemServices v2 and compatible paired clients. Live features require internet access, a reviewed official installation, a registered [Canva MCP client](https://www.canva.dev/docs/apps/mcp/access/) and eligible personal access. The public client callback, team identity proof, permissions and exact tool descriptors still need approval and live verification. No shared secret is included.
+Use Aides 0.8.6 or later with native presentation 4, host service and file v1, ecosystemServices v2 and compatible paired clients. Live features require internet access, a reviewed official installation, a registered [Canva MCP client](https://www.canva.dev/docs/apps/mcp/access/) and eligible personal access. The public client callback, team identity proof, permissions and exact tool descriptors still need approval and live verification. No shared secret is included.
 
 [Plan and rate limits](https://www.canva.dev/docs/apps/mcp/tools/) apply. Generation can spend credits. Brand Kits require an eligible paid plan. Premium elements may require a license. This integration uses standard quality. Wait after throttling. For quota exhaustion check your plan before making any new request.
 

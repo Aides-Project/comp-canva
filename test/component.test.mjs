@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/canva.json' with {type:'json'}
+import connector from '../component/connectors/canva.json' with {type:'json'}
 
 const read = path => readFileSync(new URL('../component/' + path, import.meta.url), 'utf8')
 const page = id => JSON.parse(read([...manifest.views,...manifest.widgets].find(x=>x.id===id).entry))
@@ -11,7 +11,7 @@ const action = (view,id) => page(view).actions.find(a=>a.id===id)
 
 test('Only user actions can issue Canva requests. Widget reads the host session status.', () => {
   assert.equal(manifest.id,'canva')
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(connector.connections,[{id:'canva',origin:'https://api.canva.com'}])
   assert.deepEqual(connector.resources,[{id:'service',type:'directory'}])
   for (const id of ['designs','brief','export','recent']) {

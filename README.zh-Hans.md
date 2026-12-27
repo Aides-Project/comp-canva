@@ -42,7 +42,7 @@
 
 ## 使用要求 {#requirements}
 
-需要 Aides 0.8.3 或更高版本、原生页面协议 4、宿主服务和文件能力 v1、ecosystemServices v2，配对端需要支持相同能力。远程设计需要联网、具备有效身份的安装、登记过的 [Canva MCP 客户端](https://www.canva.dev/docs/apps/mcp/access/)和本人账户。公开客户端回调、团队身份证明、授权范围及工具描述仍待审核与实测。包中不含共享密钥。
+需要 Aides 0.8.6 或更高版本、原生页面协议 4、宿主服务和文件能力 v1、ecosystemServices v2，配对端需要支持相同能力。远程设计需要联网、具备有效身份的安装、登记过的 [Canva MCP 客户端](https://www.canva.dev/docs/apps/mcp/access/)和本人账户。公开客户端回调、团队身份证明、授权范围及工具描述仍待审核与实测。包中不含共享密钥。
 
 请查阅[套餐与调用限制](https://www.canva.dev/docs/apps/mcp/tools/)。生成可能消耗额度。品牌套件需要符合条件的付费套餐，付费素材可能需要许可。默认使用标准画质。限流后请等待，额度用尽时先检查套餐。
 
